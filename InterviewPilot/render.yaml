@@ -1,0 +1,43 @@
+databases:
+  - name: interviewpilot-db
+    databaseName: interviewpilot
+    user: interviewpilot
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: interviewpilot
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: interviewpilot-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: interviewpilot-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: interviewpilot-db
+          property: database
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: interviewpilot-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: interviewpilot-db
+          property: password
+      - key: UPLOAD_DIR
+        value: /tmp/interviewpilot-uploads
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: disabled
+      - key: AI_API_KEY
+        sync: false
