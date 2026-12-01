@@ -2,13 +2,13 @@ databases:
   - name: interviewpilot-db
     databaseName: interviewpilot
     user: interviewpilot
-    plan: basic-256mb
+    plan: free
 
 services:
   - type: web
     name: interviewpilot
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
