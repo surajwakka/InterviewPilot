@@ -34,3 +34,7 @@ app:
   ai:
     provider: ${AI_PROVIDER:disabled}
     api-key: ${AI_API_KEY:}
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
